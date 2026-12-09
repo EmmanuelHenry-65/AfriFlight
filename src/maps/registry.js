@@ -53,7 +53,6 @@
 
 import { MAP_BUILD_MS } from './build-cost.js';
 
-const REMOVED = new Set(['house', 'heads', 'bardwell', 'warehouse', 'goats']);
 export const MAPS = [
   {
     id: 'custom',
@@ -79,119 +78,6 @@ export const MAPS = [
     note: 'A freestyle map you built in the builder, or Hibari Yard, the starter yard, until you have built one.',
     buildMs: MAP_BUILD_MS.built,
     load: () => import('./built/index.js'),
-  },
-  /*
-   * NICK BURNS' HOUSE, on the owner's ask of 17 October 2026, with Nick's
-   * permission: his house, its yard and its end of the street at three and
-   * a half times life size (S in src/maps/house/house.js), so a five inch
-   * flies it the way a whoop flies a real house. A fixed world like the
-   * town, built by the built map's pipeline, and like Your map off the
-   * board: the board keeps no runs for it, so nothing flown here is posted.
-   */
-  {
-    id: 'house',
-    name: "Nick Burns' house",
-    mode: 'freestyle',
-    note: "Nick Burns' house, flown on a whoop: every room, the stairs, the garage, the pergola, the pool and the street.",
-    buildMs: MAP_BUILD_MS.house,
-    /*
-     * BUILT 3.5 TIMES LIFE SIZE (S in src/maps/house/house.js), and that is
-     * all this map says about scale. `mapScale` is what the world scale seam
-     * reads (worldScaleFor in configs/airframes.js): the whoop, whose home is
-     * a room MICRO_SCALE times life size, flies it at exactly 1, the flight
-     * the owner called great, and a five inch flies it at 1 / 3.5, a real
-     * five inch in a real house. The HUD reads the same number, so either
-     * prints its own speed and height (hudLifeScale in src/main.js).
-     *
-     * Until the quad picker (2026-10-28) this map carried two stand-ins for
-     * that: `craftModel`, which drew the whoop over a five inch's plant, and
-     * `hudScale`, which divided the OSD by S whatever was seated. Both were
-     * a five inch dressed as a whoop, which is the "whoop sized five inch"
-     * of bug-3261ce67, and both are gone.
-     *
-     * `craft` is the aircraft this world is BUILT FOR: the one the picker
-     * recommends and seats first. It no longer keeps the other off the map:
-     * the owner's pick of 2026-10-28, a five inch here as a "Tight!" option.
-     */
-    craft: 'whoop65',
-    mapScale: 3.5,
-    load: () => import('./house/index.js'),
-  },
-  /*
-   * HEADS' HOUSE, on the owner's ask of 20 October 2026: the house and yard
-   * of Heads of Infinity Loops, rebuilt from stills of their videos, at Nick
-   * Burns' house's scale and flown the same way, as the whoop. Built by the
-   * same pipeline (src/maps/heads/) and, like the house, off the board.
-   */
-  {
-    id: 'heads',
-    name: "Heads' house",
-    mode: 'freestyle',
-    note: "Heads' house from Infinity Loops, flown on a whoop: the garage, the basement, the stairs, every room, the yard and the corner.",
-    buildMs: MAP_BUILD_MS.heads,
-    /* 3.5 times life size, as Nick's house: see there. */
-    craft: 'whoop65',
-    mapScale: 3.5,
-    load: () => import('./heads/index.js'),
-  },
-  /*
-   * JOSHUA BARDWELL'S HOUSE, on the owner's ask of 21 October 2026: the
-   * house and yard of Joshua Bardwell, outside only, at life size and
-   * flown on the five inch, "no need to blow it up to make it feel like a
-   * whoop map". Rebuilt the same day from a layout of it the owner
-   * sent, when the first build from stills
-   * was wrong. Built by the same pipeline (src/maps/bardwell/) and, like
-   * the houses, off the board.
-   */
-  {
-    id: 'bardwell',
-    name: "Joshua Bardwell's house",
-    mode: 'freestyle',
-    note: "Joshua Bardwell's house, flown on a five inch: the brick house and its porch, the woodshed, the pen, the drive, the field's cages and the race's gates through all of it, over the ridge and back.",
-    buildMs: MAP_BUILD_MS.bardwell,
-    /* The yard track out the back (src/maps/yardtrack/) is the whoop's, so
-     * the whoop may be flown here too: a five inch that lands in its zone
-     * is offered the swap (src/main.js), the owner's ask of 2026-10-24.
-     * Choosing the map still seats the five inch. */
-    whoopYard: true,
-    load: () => import('./bardwell/index.js'),
-  },
-  /*
-   * THOMAS MORE'S WAREHOUSE, on the owner's ask of 27 October 2026: the
-   * exhibit builders' shop and store Thomas More flies, rebuilt from the
-   * frames of his own whoop flight through it, at the houses' scale and
-   * flown the same way, as the whoop. Built by the same pipeline
-   * (src/maps/warehouse/) and, like the houses, off the board.
-   */
-  {
-    id: 'warehouse',
-    name: "Thomas More's Shop",
-    mode: 'freestyle',
-    note: "Thomas More's Shop, flown on a whoop: the dock doors, the crate aisle to the white office, the Barani Doorway under the veneer rolls, the workshop, the paint shop and the machine room.",
-    buildMs: MAP_BUILD_MS.warehouse,
-    /* 3.5 times life size, as Nick's house: see there. */
-    craft: 'whoop65',
-    mapScale: 3.5,
-    load: () => import('./warehouse/index.js'),
-  },
-  /*
-   * 90%ER GOAT HERDING, on the owner's ask of 28 October 2026: Heads' house,
-   * exactly as Heads' house has it, in a whole neighbourhood made up round
-   * it, and a goat for every 90%er's sticker roaming it, to be herded into
-   * Heads' open garage. Built by Heads' house's pipeline (src/maps/goats/)
-   * and flown the same way, as the whoop; off the board like the houses.
-   */
-  {
-    id: 'goats',
-    name: '90%er goat herding',
-    mode: 'freestyle',
-    note: "Heads' whole neighbourhood, flown on a whoop, with a goat for every 90%er roaming it. Fly low to herd them, and get every goat into Heads' open garage.",
-    buildMs: MAP_BUILD_MS.goats,
-    /* 3.5 times life size, as Heads' house: the whoop recommended, the
-     * five inch a Tight! choice on the quad picker. */
-    craft: 'whoop65',
-    mapScale: 3.5,
-    load: () => import('./goats/index.js'),
   },
   /*
    * SUNNYFIELD, on the owner's ask of 28 October 2026 ("make a springfield
@@ -680,7 +566,7 @@ export const MAPS = [
     buildMs: MAP_BUILD_MS.concert,
     load: () => import('./concert/index.js'),
   },
-].filter((map) => !REMOVED.has(map.id));
+];
 
 /* The house's document id (src/maps/house/yard.js), here so the stamps can
  * key the map without loading the house to find it (src/share/stamps.js). */

@@ -1630,7 +1630,7 @@ export const CHAPTERS = [
    * THE NEW PARTS, phase three of the tree (the owner's go of 2026-10-28,
    * "completed do all phases"): five parts of four or five lessons, each
    * flown somewhere real. Race Craft on the official tracks and the field,
-   * Whoop League in the rooms and Thomas More's Shop, Real Tracks on race
+   * Whoop League in the rooms, Real Tracks on race
    * night rooms and a state final from the board, Proximity in the houses,
    * the woods and the town, and Lines in the freestyle maps from the board.
    *
@@ -1782,7 +1782,7 @@ export const CHAPTERS = [
   {
     id: 'wl',
     title: 'Whoop League',
-    blurb: 'A 65 mm whoop indoors: the official rooms in 28 inch gates, then the doors and doorways of Thomas More\'s Shop.',
+    blurb: 'A 65 mm whoop indoors: the official rooms in 28 inch gates.',
     mode: 'acro',
     lessons: [
       {
@@ -1833,60 +1833,6 @@ export const CHAPTERS = [
         ],
         medals: raceMedals('bunk-room', 3, 1),
         crashTip: 'Catch the dive sooner: a whoop falls fast and the floor comes quickly.',
-      },
-      {
-        id: 'wl-3',
-        title: 'Shop Doors',
-        airframe: 'whoop65',
-        mode: 'acro',
-        camera: 'fpv',
-        world: place('warehouse'),
-        briefing: {
-          goal: 'To the foot of the crate aisle of Thomas More\'s Shop, in through the white office\'s French door and out through its window.',
-          why: 'A real building is a track nobody drew. The doors are where they are, and the line is the one you find between the crates.',
-          steps: [
-            'West from the slab to the foot of the crate aisle, low and steady.',
-            'Into the white office through the French door.',
-            'Turn round inside and out through the window beside it.',
-          ],
-          sticks: [{ stick: 'yaw', dir: 'both' }, { stick: 'throttle', dir: 'hold' }, { stick: 'pitch', dir: 'tap' }],
-          note: 'Thomas More\'s Shop, flown on a whoop. The marker points at the next door.',
-        },
-        objectives: [
-          { kind: 'gap', text: 'The French door', names: ['FRENCH DOOR'], hint: 'Follow the marker up the aisle.' },
-          { kind: 'gap', text: 'Out through the office window', names: ['OFFICE WINDOW'], hint: 'Turn round inside, climb a little.' },
-        ],
-        /* PROVISIONAL, see above: about 200 m of the shop at seven metres a
-         * second for gold. */
-        medals: { gold: 36000, silver: 60000 },
-        crashTip: 'Slow down for the doors. A whoop through a door at half speed is still quick.',
-      },
-      {
-        id: 'wl-4',
-        title: 'Barani Doorway',
-        airframe: 'whoop65',
-        mode: 'acro',
-        camera: 'fpv',
-        world: place('warehouse'),
-        briefing: {
-          goal: 'The shop\'s loop: into the paint shop by the sliding door and out again, west along the flat wall and through the Barani Doorway under the rolls of veneer, then up the crate aisle and out by the back door.',
-          why: 'Thomas More flies this loop, and the Barani Doorway is his favourite: a wood lined opening under the racking, narrow enough that you line up early. A loop through a building is a lap of a race track with walls.',
-          steps: [
-            'North east to the sliding door, into the paint shop, round by the booths and back out.',
-            'South down the workshop, then west along the flat wall and through the Barani Doorway at its corner.',
-            'North up the crate aisle to the dock doors, east along the dock wall and out of the back door to finish.',
-          ],
-          sticks: [{ stick: 'throttle', dir: 'hold' }, { stick: 'roll', dir: 'both' }, { stick: 'yaw', dir: 'both' }],
-        },
-        objectives: [
-          {
-            kind: 'gap', text: 'Sliding door, Barani Doorway, back door', names: ['SLIDING DOOR', 'BARANI DOORWAY', 'BACK DOOR'], ordered: true,
-            hint: 'In that order. The marker points at the next one.',
-          },
-        ],
-        /* PROVISIONAL: about 340 m round the shop. */
-        medals: { gold: 55000, silver: 95000 },
-        crashTip: 'Line up on the doorway from well back along the wall. It is narrow, and the rolls are right over it.',
       },
     ],
   },
@@ -2065,7 +2011,7 @@ export const CHAPTERS = [
   {
     id: 'px',
     title: 'Proximity',
-    blurb: 'Flying close: along walls, through a garden, between the trees, under everything in the town, and round Heads\' yard.',
+    blurb: 'Flying close: along walls, through a garden, between the trees, under everything in the town.',
     mode: 'acro',
     lessons: [
       {
@@ -2095,63 +2041,6 @@ export const CHAPTERS = [
         crashTip: 'Start a little further out, then edge in. Close comes from steady, not from brave.',
       },
       {
-        id: 'px-2',
-        title: 'Garden Gaps',
-        airframe: 'whoop65',
-        mode: 'acro',
-        camera: 'fpv',
-        world: place('house'),
-        briefing: {
-          goal: 'Out of Nick Burns\' house through the French doors, through the pavilion at the end of the garden, and back in through the kitchen window.',
-          why: 'Out of a house and back in again is the line every whoop pilot flies at home. Doors and windows are small, so line up from far out.',
-          steps: [
-            'West out of the breakfast room into the family room and out through the French doors onto the patio.',
-            'Down the garden and into the pavilion through its open side.',
-            'Back to the house and in through the kitchen window.',
-          ],
-          sticks: [{ stick: 'yaw', dir: 'both' }, { stick: 'pitch', dir: 'tap' }, { stick: 'throttle', dir: 'hold' }],
-          note: 'Nick Burns\' house, flown on a whoop. The marker points at the next gap.',
-        },
-        objectives: [
-          {
-            kind: 'gap', text: 'French doors, pavilion, kitchen window', names: ['FRENCH DOORS', 'PAVILION', 'KITCHEN WINDOW'], ordered: true,
-            hint: 'In that order. Line up from far out.',
-          },
-        ],
-        /* PROVISIONAL: about 170 m out and back. */
-        medals: { gold: 32000, silver: 55000 },
-        crashTip: 'The kitchen window is smaller than it looks. Slow down and line up square to it.',
-      },
-      {
-        id: 'px-3',
-        title: 'Tree Line',
-        mode: 'acro',
-        camera: 'fpv',
-        world: place('bardwell'),
-        briefing: {
-          goal: 'The race\'s line along Joshua Bardwell\'s woods: the north corner, over the fence, the top of the woods, into the trees and the west gate. Then fly between two trees, two times.',
-          why: 'Trees are the hardest proximity there is: thin, everywhere, and they do not move for you. Flying a line through them is what makes a freestyle pilot.',
-          steps: [
-            'East from the lawn to the north corner frame, then over the fence.',
-            'West along the top of the woods and into the trees.',
-            'Out through the west gate. Then find two trees close together and fly between them.',
-            'Do it a second time, between any two trees. Two separate passes.',
-          ],
-          sticks: [{ stick: 'roll', dir: 'both' }, { stick: 'yaw', dir: 'both' }, { stick: 'throttle', dir: 'hold' }],
-        },
-        objectives: [
-          {
-            kind: 'gap', text: 'First, along the woods',
-            names: ['THE NORTH CORNER', 'OVER THE FENCE', 'THE TOP OF THE WOODS', 'INTO THE TREES', 'THE WEST GATE'], ordered: true,
-            hint: 'Follow the marker, frame to frame.',
-          },
-          { kind: 'close', text: 'Then, fly between two trees, two times', kinds: ['thread'], count: 2, hint: 'Level, without touching. Two separate passes.' },
-        ],
-        /* PROVISIONAL: about 160 m of frames, then the threads. */
-        medals: { gold: 40000, silver: 75000 },
-        crashTip: 'Look at the gap between the trees, never at a tree.',
-      },
-      {
         id: 'px-4',
         /* Steam edition: the freestyle five inch, pack on top, camera at 20. */
         airframe: '5inchfs',
@@ -2176,33 +2065,6 @@ export const CHAPTERS = [
         /* PROVISIONAL. */
         medals: { gold: 45000, silver: 90000 },
         crashTip: 'Get to the height before the thing, not under it.',
-      },
-      {
-        id: 'px-5',
-        title: 'Heads\' Yard',
-        airframe: 'whoop65',
-        mode: 'acro',
-        camera: 'fpv',
-        world: place('heads'),
-        briefing: {
-          goal: 'Round Heads\' house from Infinity Loops, in two parts. First, out through the side gate and back in through the garage gate. Then, score 600 points of close calls along the walls and fences.',
-          why: 'Heads flies this yard close to everything. A proximity run is a line that keeps you near walls, fences and under the eaves the whole way round.',
-          steps: [
-            'Out of the garage, skim along the house to the side gate.',
-            'Round the back, low along the fences.',
-            'In through the garage gate. The 600 points only start counting once both gates are done.',
-            'Then fly the walls and fences close: skims, threads and unders all count.',
-          ],
-          sticks: [{ stick: 'roll', dir: 'both' }, { stick: 'yaw', dir: 'both' }, { stick: 'throttle', dir: 'hold' }],
-          note: 'Heads\' house, flown on a whoop.',
-        },
-        objectives: [
-          { kind: 'gap', text: 'First, the side gate and the garage gate', names: ['SIDE GATE', 'THE GARAGE GATE'], hint: 'Follow the marker. Close calls here do not count toward the 600 yet.' },
-          { kind: 'close', text: 'Then, score 600 points of close calls', kinds: ['skim', 'thread', 'under'], points: 600, hint: 'Only close calls from now on count. Along the walls and fences.' },
-        ],
-        /* PROVISIONAL. */
-        medals: { gold: 45000, silver: 80000 },
-        crashTip: 'Close calls only pay when you get away with them. Ease off until they do.',
       },
     ],
   },
@@ -2263,50 +2125,6 @@ export const CHAPTERS = [
         /* PROVISIONAL. */
         medals: { gold: 30000, silver: 60000 },
         crashTip: 'Climb after the gap before the trick. Height is what lets a trick finish.',
-      },
-      {
-        id: 'ln-3',
-        /* Steam edition: the freestyle five inch, pack on top, camera at 20. */
-        airframe: '5inchfs',
-        title: 'Infinity Loops',
-        mode: 'acro',
-        camera: 'fpv',
-        world: boardMap('trk-e6d139f6', { name: 'InfinityLoops Sticker Hunt', steam: false }),
-        briefing: {
-          goal: 'Ninety seconds on the Infinity Loops map from the board, flown for points. Bank at least 2,000.',
-          why: 'A freestyle run on somebody else\'s map is about finding the lines its builder hid. The 90%er Gap pays the most, if you can find it.',
-          steps: [
-            'Fly round once to see what is there.',
-            'Find two or three things close together and link them.',
-            'Bank the combo before you crash it.',
-          ],
-          sticks: [{ stick: 'throttle', dir: 'hold' }, { stick: 'roll', dir: 'both' }, { stick: 'pitch', dir: 'both' }],
-          note: 'From the board, by Infinity Loops.',
-        },
-        objectives: [
-          { kind: 'score', text: 'Bank 2,000 points in 90 s', points: 2000, seconds: 90, hint: 'Link moves into combos.' },
-        ],
-        /* PROVISIONAL, from Score Run's (9-6) on a map with more in it. */
-        medals: { metric: 'score', gold: 7000, silver: 4000 },
-        scoreTip: 'Find the lines: two gaps and a trick in one combo pay more than all three apart.',
-        crashTip: 'A crash loses the combo you were building. Bank it, then go again.',
-        /* The Steam edition does not carry this map, and the web flies this
-         * when the board is down: Heads' own house, flown for points. */
-        fallback: {
-          airframe: 'whoop65',
-          world: place('heads'),
-          briefing: {
-            goal: 'Ninety seconds round Heads\' house from Infinity Loops, flown for points. Bank at least 2,000.',
-            why: 'Heads\' own house: doors, windows, the basement and the yard. A freestyle run here is a line through all of it.',
-            steps: [
-              'Fly round once to see what is there.',
-              'Link a door, a window and a skim in one combo.',
-              'Bank the combo before you crash it.',
-            ],
-            sticks: [{ stick: 'throttle', dir: 'hold' }, { stick: 'roll', dir: 'both' }, { stick: 'pitch', dir: 'both' }],
-            note: 'Heads\' house, flown on a whoop.',
-          },
-        },
       },
       {
         id: 'ln-4',

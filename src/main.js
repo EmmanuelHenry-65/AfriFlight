@@ -515,7 +515,7 @@ const CAPTION_KEYS_ACRO = `Keyboard races fly ${CAPTION_ACRO}`;
  * alone. The entry is written out because it has moved with the directory:
  * it was three before looks.js came and four before egg.js, and with no
  * entry then the bar sat at 75 percent until the import resolved. */
-const MAP_MODULE_COUNT = { field: 1, city: 70, custom: 1, built: 5, house: 3, heads: 4, bardwell: 4, warehouse: 5, goats: 9, sunny: 12, factory: 9, drift: 3, towers: 11, alps: 6, office: 4, kaza: 10, sana: 6, shiokaze: 10, fmx: 8, airfield: 9, dunes: 5, arctic: 9, haikyo: 11 };
+const MAP_MODULE_COUNT = { field: 1, city: 70, custom: 1, built: 5, sunny: 12, factory: 9, drift: 3, towers: 11, alps: 6, office: 4, kaza: 10, sana: 6, shiokaze: 10, fmx: 8, airfield: 9, dunes: 5, arctic: 9, haikyo: 11 };
 /* Kamome Wharf (src/maps/dock/): its ten. */
 MAP_MODULE_COUNT.dock = 10;
 /* Thomas More's Shop was three until 2026-11-17, when Thomas walking it
@@ -539,11 +539,6 @@ const MAP_MODULE_PREFIX = {
   city: '/src/maps/city/',
   custom: '/src/maps/custom',
   built: '/src/maps/built/',
-  house: '/src/maps/house/',
-  heads: '/src/maps/heads/',
-  bardwell: '/src/maps/bardwell/',
-  warehouse: '/src/maps/warehouse/',
-  goats: '/src/maps/goats/',
   sunny: '/src/maps/sunny/',
   park: '/src/maps/park/',
   yume: '/src/maps/yume/',
@@ -7960,7 +7955,7 @@ export async function boot({ loading, bootStart, mapId }) {
         ui.goalComplete({
           word: `ALL ${hud.total}!`,
           sub: `Every goat home in ${goatClock(last.atS)}`,
-          band: "Every goat in Heads' garage",
+          band: "Every goat in the garage",
           picture: keptPicture(last.sticker, false),
           tiles,
         });
@@ -10233,7 +10228,7 @@ export async function boot({ loading, bootStart, mapId }) {
      * HOUSE_OFF_BOARD in src/ui/ui.js says so on the row. */
     if (view.id === 'house') {
       notice = {
-        text: "The board keeps no runs for Nick Burns' house, so its runs stay here.",
+        text: "The board keeps no runs for this house, so its runs stay here.",
         untilMs: performance.now() + 4200,
       };
       return;
@@ -10241,7 +10236,7 @@ export async function boot({ loading, bootStart, mapId }) {
     /* Nor for Heads' house, the same way: HEADS_OFF_BOARD in src/ui/ui.js. */
     if (view.id === 'heads') {
       notice = {
-        text: "The board keeps no runs for Heads' house, so its runs stay here.",
+        text: "The board keeps no runs for this house, so its runs stay here.",
         untilMs: performance.now() + 4200,
       };
       return;
@@ -10249,7 +10244,7 @@ export async function boot({ loading, bootStart, mapId }) {
     /* Nor for Joshua Bardwell's house: BARDWELL_OFF_BOARD in src/ui/ui.js. */
     if (view.id === 'bardwell') {
       notice = {
-        text: "The board keeps no runs for Joshua Bardwell's house, so its runs stay here.",
+        text: "The board keeps no runs for this house, so its runs stay here.",
         untilMs: performance.now() + 4200,
       };
       return;
@@ -10305,7 +10300,7 @@ export async function boot({ loading, bootStart, mapId }) {
     /* Nor for Thomas More's Shop: WAREHOUSE_OFF_BOARD in src/ui/ui.js. */
     if (view.id === 'warehouse') {
       notice = {
-        text: "The board keeps no runs for Thomas More's Shop, so its runs stay here.",
+        text: "The board keeps no runs for this shop, so its runs stay here.",
         untilMs: performance.now() + 4200,
       };
       return;
@@ -10313,7 +10308,7 @@ export async function boot({ loading, bootStart, mapId }) {
     /* Nor for the goat map: GOATS_OFF_BOARD in src/ui/ui.js. */
     if (view.id === 'goats') {
       notice = {
-        text: 'The board keeps no runs for 90%er goat herding, so its runs stay here.',
+        text: 'The board keeps no runs for this game, so its runs stay here.',
         untilMs: performance.now() + 4200,
       };
       return;
@@ -14851,7 +14846,7 @@ export async function boot({ loading, bootStart, mapId }) {
       } else if (race.freestyle && view.goatGame) {
         /* The goat map: the herd is the game and it has a clock, so the
          * freestyle promise of none is not true of it (goathud.js). */
-        second = "\nFly low to herd the goats into Heads' garage. The clock starts at the first goat you move.";
+        second = "\nFly low to herd the goats into the garage. The clock starts at the first goat you move.";
       } else if (race.freestyle && view.infectedGame) {
         /* The school flown alone, out of a round: its overlay is down
          * (syncScoreVisible in src/ui/ui.js, Infected's points are the

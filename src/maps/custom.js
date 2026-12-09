@@ -127,10 +127,6 @@ export async function buildMap(shell, onProgress, options) {
   if (isRaceGowCourse(course)) {
     /* Dan stands in a room, two metres in from its walls, so a full size
      * track with RaceGOW in its name gets the laps and not him. */
-    if (course.trackClass === 'micro') {
-      const { attachDan } = await import('./dan/index.js');
-      await attachDan(shell, map);
-    }
     /* And the run's default: a RaceGOW track flies non stop unless the
      * pilot picked a lap count for them (racegowLaps in src/ui/ui.js). */
     map.racegow = true;

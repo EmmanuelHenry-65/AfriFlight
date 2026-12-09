@@ -97,7 +97,7 @@ export const GATE_SIDES = [
     label: 'Mini games',
     kicker: 'Play',
     art: 'assets/gate/dogfight.jpg',
-    caption: 'Dogfights, ribbons, goats, drift, Quad Ball and motocross. Alone or with friends.',
+    caption: 'Dogfights, ribbons, drift, Quad Ball and motocross. Alone or with friends.',
     action: 'gate-games',
   },
 ];
@@ -116,7 +116,7 @@ export const GATE_MINI = {
   label: 'Mini games',
   kicker: 'Play',
   art: 'assets/gate/dogfight.jpg',
-  caption: 'Dogfights, ribbons, goats, drift, Quad Ball and motocross. Alone or with friends.',
+  caption: 'Dogfights, ribbons, drift, Quad Ball and motocross. Alone or with friends.',
   action: 'gate-games',
 };
 
@@ -149,16 +149,6 @@ export const GATE_GAMES = [
     chips: ['Bots', 'Friends', 'Any map'],
     action: 'gate-ribbon',
     room: 'gate-ribbon-room',
-  },
-  {
-    id: 'mg-goats',
-    label: 'Goat herding',
-    kicker: '90%er',
-    art: 'assets/gate/goats.jpg',
-    caption: "Herd more goats into Heads' garage than anyone else.",
-    chips: ['Bots', 'Friends', "Heads' street"],
-    action: 'gate-goats',
-    room: 'gate-goats-room',
   },
   {
     id: 'mg-infected',
@@ -247,7 +237,7 @@ export const GATE_MP_WAYS = [
     label: 'Mini games',
     kicker: 'Play',
     art: 'assets/gate/dogfight.jpg',
-    caption: 'Dogfights, ribbons, goats, Quad Ball and more.',
+    caption: 'Dogfights, ribbons, Quad Ball and more.',
     action: 'mpway:games',
   },
 ];
@@ -299,7 +289,7 @@ export const SOLO_PANELS = {
   career: { kicker: 'Start here', caption: 'Never flown? One skill a lesson, a coach in your ear and medals to chase.' },
   'race-5inch': { kicker: 'Race', caption: 'Gated tracks against the clock. Every lap you finish can go on the public board.' },
   'race-whoop65': { kicker: 'Race indoors', caption: 'A tiny ducted quad through a track that fits in a living room.' },
-  'freestyle-5inch': { kicker: 'No clock', caption: 'The town, the houses, Hibari Yard and every map pilots have built.' },
+  'freestyle-5inch': { kicker: 'No clock', caption: 'The town, Hibari Yard and every map pilots have built.' },
   builder: { kicker: 'Make', caption: 'Draw a track or a map from above, then fly it.' },
 };
 
@@ -642,7 +632,7 @@ const SCENES = {
     {
       cls: 'gp-rooms',
       svg: svg('0 0 340 190',
-        roomCard(8, 50, -9, 'assets/thumbs/house.jpg', 'House party', '5/16', [SAKURA, AMBER], 'gp-rc1')
+        roomCard(8, 50, -9, 'assets/thumbs/sunny.jpg', 'House party', '5/16', [SAKURA, AMBER], 'gp-rc1')
         + roomCard(196, 44, 8, 'assets/thumbs/yard.jpg', 'Yard laps', '3/16', [SLATE], 'gp-rc2')
         + roomCard(102, 12, -1, 'assets/gate/freestyle.jpg', 'Town chase', '9/16', [MINT, SAKURA, AMBER], 'gp-rc3')),
     },

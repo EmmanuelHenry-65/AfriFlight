@@ -1155,12 +1155,12 @@ function scoringNote(mode, mapId, fromBoard = false, drawn = true) {
     || mapId === 'haikyo'
     || mapId === 'ekimae'
     || mapId === 'hayate' || mapId === 'park' || mapId === 'concert' || mapId === 'yume' || mapId === 'school';
-  const where = mapId === 'house' ? "Nick's house"
-    : mapId === 'heads' ? "Heads' house"
-      : mapId === 'bardwell' ? "Joshua's house"
-        : mapId === 'warehouse' ? "Thomas's shop"
+  const where = mapId === 'house' ? 'House'
+    : mapId === 'heads' ? 'House'
+      : mapId === 'bardwell' ? 'House'
+        : mapId === 'warehouse' ? 'Shop'
           : mapId === 'office' ? 'Hoshino Shoji'
-          : mapId === 'goats' ? "Heads' street"
+          : mapId === 'goats' ? 'Street'
           : mapId === 'sunny' ? 'Sunnyfield'
           : mapId === 'park' ? 'Hinode Park'
           : mapId === 'yume' ? 'Yumeboshi Land'
@@ -1206,19 +1206,19 @@ function otherQuadOffBoard(flownOn) {
 
 /* Nick Burns' house is the same place for everybody, like the town, but the
  * board keeps no table for it, and main.js refuses the post the same way. */
-const HOUSE_OFF_BOARD = "The board keeps no runs for Nick Burns' house, so a run flown there stays here."
+const HOUSE_OFF_BOARD = "The board keeps no runs for this house, so a run flown there stays here."
   + ' Fly the town for a run that can go up.';
 
 /* Heads' house, the same way. */
-const HEADS_OFF_BOARD = "The board keeps no runs for Heads' house, so a run flown there stays here."
+const HEADS_OFF_BOARD = "The board keeps no runs for this house, so a run flown there stays here."
   + ' Fly the town for a run that can go up.';
 
 /* Joshua Bardwell's house, the same way. */
-const BARDWELL_OFF_BOARD = "The board keeps no runs for Joshua Bardwell's house, so a run flown there stays here."
+const BARDWELL_OFF_BOARD = "The board keeps no runs for this house, so a run flown there stays here."
   + ' Fly the town for a run that can go up.';
 
 /* Thomas More's Shop, the same way. */
-const WAREHOUSE_OFF_BOARD = "The board keeps no runs for Thomas More's Shop, so a run flown there stays here."
+const WAREHOUSE_OFF_BOARD = "The board keeps no runs for this shop, so a run flown there stays here."
   + ' Fly the town for a run that can go up.';
 
 /* Hoshino Shoji, the same way. */
@@ -1226,7 +1226,7 @@ const OFFICE_OFF_BOARD = 'The board keeps no runs for Hoshino Shoji, so a run fl
   + ' Fly the town for a run that can go up.';
 
 /* The goat map, the same way. */
-const GOATS_OFF_BOARD = 'The board keeps no runs for 90%er goat herding, so a run flown there stays here.'
+const GOATS_OFF_BOARD = 'The board keeps no runs for this game, so a run flown there stays here.'
   + ' Fly the town for a run that can go up.';
 
 /* Kazesuna Dunes, the same way. */
@@ -6125,12 +6125,12 @@ const WAYS = [
      * Nick Burns' house and Hibari Yard beside it, panels of one page with
      * ink between them. The two small ones are the map picker's own
      * thumbnails, so the browser has them when the picker opens. */
-    arts: ['assets/gate/freestyle.jpg', 'assets/thumbs/house.jpg', 'assets/thumbs/yard.jpg'],
+    arts: ['assets/gate/freestyle.jpg', 'assets/thumbs/sunny.jpg', 'assets/thumbs/yard.jpg'],
     /* No clock and no score in the line, because neither is on until a
      * pilot asks for them. See DEFAULTS.freestyleScoring. The maps are
      * named so the card says there is more than the town, and the board's
      * are counted in so a pilot knows the shelf keeps growing. */
-    blurb: "Every freestyle map: the town, the houses of Nick Burns, Heads and Joshua Bardwell, Thomas More's Shop, Sunnyfield, Shiokaze Point, Hibari Yard, and every map pilots have built and published to the board. No clock, no gates, and trick names are a switch inside.",
+    blurb: "Every freestyle map: the town, Sunnyfield, Shiokaze Point, Hibari Yard, and every map pilots have built and published to the board. No clock, no gates, and trick names are a switch inside.",
   },
 ].map((w) => ({ ...w, action: `way-${w.id}` }));
 
@@ -7825,14 +7825,8 @@ export class Ui {
     fcBrand.append(this.fcDirty);
     fcHead.append(fcBrand);
     const homage = el('p', 'fc-homage');
-    const cfgLink = el('a', null, 'Betaflight Configurator');
-    cfgLink.href = 'https://github.com/betaflight/betaflight-configurator';
-    cfgLink.target = '_blank';
-    cfgLink.rel = 'noopener noreferrer';
-    const bfLink = el('a', null, 'Betaflight');
-    bfLink.href = 'https://github.com/betaflight/betaflight';
-    bfLink.target = '_blank';
-    bfLink.rel = 'noopener noreferrer';
+    const cfgLink = el('span', null, 'Betaflight Configurator');
+    const bfLink = el('span', null, 'Betaflight');
     homage.append(
       document.createTextNode('Homage of '),
       cfgLink,

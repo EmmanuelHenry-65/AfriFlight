@@ -38,7 +38,7 @@
  * may repair what it is given in place. */
 const COURSE_DOCUMENT = {
   id: 'trk-716de90b',
-  name: "RaceGOW6 Track5 sponsored by Average Jane & Joes and designed by MrE and Blastaa",
+  name: "Yard Track 5",
   schemaVersion: 3,
   trackClass: 'micro',
   field: {depth: 12, width: 10, gridSize: 0.0254},

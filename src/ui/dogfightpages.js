@@ -478,7 +478,7 @@ export function askGoats(ui, kit, mapName) {
     key: GOATS_KEY,
     normalise: normaliseGoatRules,
     says: saysForGoats,
-    how: "Fly low behind a goat and it runs away from you. Push it into Heads' garage. Every goat is whoever pushed it in last, so steal them at the door.",
+    how: "Fly low behind a goat and it runs away from you. Push it into the garage. Every goat is whoever pushed it in last, so steal them at the door.",
     go: 'Herd!',
     buttons: false,
   });

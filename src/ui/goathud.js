@@ -1,6 +1,6 @@
 /*
  * goathud.js: 90%er goat herding on the screen (src/maps/goats/). How many
- * goats are home in Heads' garage of how many, the time since the first
+ * goats are home in the garage of how many, the time since the first
  * one ran, and whose goat is on the run right now, down the left under
  * the score, because a stream watching the game wants all three at a
  * glance. A goat coming home is called out on the right by the sticker
@@ -58,14 +58,14 @@ export class GoatHud {
     this.run = el('div', 'goat-run', '');
     this.box.append(head, this.count, this.of, this.clock, this.run);
     /* THE TARGET, always up while the map is played: an arrow that points
-     * at Heads' garage whichever way the camera looks, and what it is for.
+     * at the garage whichever way the camera looks, and what it is for.
      * A new pilot's first question is where the goats go. */
     this.aimBox = el('div', 'goat-aim is-off');
     this.arrow = el('div', 'goat-arrow');
     this.arrow.setAttribute('aria-hidden', 'true');
     this.arrow.textContent = '\u25B2';
     const words = el('div', 'goat-aim-words');
-    this.aimTitle = el('div', 'goat-aim-title', "Herd the goats into Heads' garage");
+    this.aimTitle = el('div', 'goat-aim-title', "Herd the goats into the garage");
     this.aimDist = el('div', 'goat-aim-dist', '');
     words.append(this.aimTitle, this.aimDist);
     this.aimBox.append(this.arrow, words);

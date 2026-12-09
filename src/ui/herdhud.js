@@ -240,7 +240,7 @@ export class HerdHud extends DogfightHud {
       const n = g.goatRules.bots;
       banner = n
         ? `Take off to start. ${n === 1 ? 'One bot is' : `${n} bots are`} herding too. Every goat is whoever pushed it in last.`
-        : "Take off to start. Herd the goats into Heads' garage.";
+        : "Take off to start. Herd the goats into the garage.";
     }
     if (L.banner !== banner) {
       L.banner = banner;
